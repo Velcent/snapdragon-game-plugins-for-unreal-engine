@@ -23,7 +23,7 @@
 #if ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION > 1
 #include "DataDrivenShaderPlatformInfo.h"
 #endif
-#if ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION == 8
+#if ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION >= 8
 #include "SceneViewState.h"
 #endif
 #include "RenderGraphUtils.h"
@@ -112,7 +112,7 @@ static TAutoConsoleVariable<bool> CVarSGSRSharpening(
 
 static TAutoConsoleVariable<float> CVarSGSRSharpness(
 	TEXT("r.SGSR.Sharpness"),
-	1.12,
+	1.12f,
 	TEXT("Sharpness, default is 1.12"),
 	ECVF_RenderThreadSafe);
 
@@ -1617,7 +1617,11 @@ void FSGSRTU::CopyOpaqueColor(FRDGBuilder& GraphBuilder, TConstArrayView<FViewIn
 			SceneColorpreAlphaCreateDesc.SetNumMips(1);
 			SceneColorpreAlphaCreateDesc.SetNumSamples(NumSamples);
 			SceneColorpreAlphaCreateDesc.SetFlags((ETextureCreateFlags)(ETextureCreateFlags::RenderTargetable | ETextureCreateFlags::ShaderResource));
+#if ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION >= 8
+			SceneColorpreAlpha = GraphBuilder.RHICmdList.CreateTexture(SceneColorpreAlphaCreateDesc);
+#else
 			SceneColorpreAlpha = RHICreateTexture(SceneColorpreAlphaCreateDesc);
+#endif
 #else
 			FRHIResourceCreateInfo CreateInfo(TEXT("SGSR2OpaqueSceneColor"));
 			SceneColorpreAlpha = RHICreateTexture2D(QuantizedSize.X, QuantizedSize.Y, SceneColorFormat, 1, NumSamples, (ETextureCreateFlags)(ETextureCreateFlags::RenderTargetable | ETextureCreateFlags::ShaderResource), CreateInfo);

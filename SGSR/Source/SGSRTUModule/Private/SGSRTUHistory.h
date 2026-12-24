@@ -8,10 +8,11 @@
 
 #pragma once
 
+#include "Misc/EngineVersionComparison.h"
 #include "CoreMinimal.h"
 #include "SceneRendering.h"
 #include "HAL/Platform.h"
-#if ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION == 8
+#if ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION >= 8
 #include "Templates/RefCounting.h"
 #endif
 class FSGSRTU;

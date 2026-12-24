@@ -7,6 +7,7 @@
 //============================================================================================================
 #include "SGSRSUViewExtension.h"
 #include "SGSRSU.h"
+#include "Misc/EngineVersionComparison.h"
 
 static bool IsSGSRTheLastPass()
 {

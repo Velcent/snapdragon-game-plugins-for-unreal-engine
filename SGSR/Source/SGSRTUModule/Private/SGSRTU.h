@@ -8,13 +8,14 @@
 
 #pragma once
 
+#include "Misc/EngineVersionComparison.h"
 #include "Engine/Engine.h"
 #include "PostProcess/PostProcessing.h"
 #include "PostProcess/PostProcessUpscale.h"
 #include "PostProcess/TemporalAA.h"
 #include "Containers/LockFreeList.h"
 #include "SGSRTUHistory.h"
-#if ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION == 8
+#if ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION >= 8
 #include "PostProcess/PostProcessInputs.h"
 #endif
 
